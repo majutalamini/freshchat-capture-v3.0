@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Freshchat Capture",
+  "description": "Captura mensagens da conversa do Freshchat e gera resumos inteligentes com Gemini.",
+  "version": "2.1.0",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://*.freshchat.com/*",
+    "https://*.freshdesk.com/*",
+    "https://*.freshworks.com/*",
+    "https://*/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "Freshchat Capture",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.freshchat.com/*",
+        "https://*.freshdesk.com/*",
+        "https://*.freshworks.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

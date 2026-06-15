@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freshchat Capture</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <div class="header">
+        <div class="header-icon">💬</div>
+        <div>
+          <h1>Freshchat Capture</h1>
+          <p class="lead">Capture e resuma conversas com IA</p>
+        </div>
+      </div>
+
+      <div class="api-key-section">
+        <label for="apiKeyInput">Chave da API Google Gemini</label>
+        <div class="api-key-row">
+          <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+          <button id="saveKeyBtn" type="button" class="icon-btn" title="Salvar chave">💾</button>
+        </div>
+        <small class="api-hint">Obtenha sua chave em <strong>aistudio.google.com</strong>. Salva localmente, nunca enviada a terceiros.</small>
+      </div>
+
+      <div class="actions">
+        <button id="captureBtn" type="button" class="primary-btn">
+          <span class="btn-icon">📋</span> Capturar conversa
+        </button>
+        <button id="copyBtn" type="button" class="secondary-btn">
+          <span class="btn-icon">📄</span> Copiar JSON
+        </button>
+      </div>
+
+      <div id="statusBar" class="status-bar hidden"></div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <label for="summary">✨ Resumo inteligente</label>
+          <button id="copySummaryBtn" type="button" class="tiny-btn" title="Copiar resumo">Copiar</button>
+        </div>
+        <textarea id="summary" rows="7" readonly placeholder="O resumo com análise da IA aparecerá aqui após a captura."></textarea>
+      </div>
+
+      <div class="section-block collapsible">
+        <button class="collapse-toggle" id="toggleRaw" type="button">
+          <span>📄 Mensagens brutas</span>
+          <span class="chevron">▾</span>
+        </button>
+        <textarea id="output" rows="8" readonly placeholder="Clique em Capturar conversa para preencher o texto." class="collapsible-area hidden"></textarea>
+      </div>
+
+      <div class="meta">
+        <small>Use o resumo para encaminhar a demanda ao setor responsável.</small>
+      </div>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
